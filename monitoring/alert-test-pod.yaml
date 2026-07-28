@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: alert-test-pod
+  namespace: online-boutique
+
+spec:
+  containers:
+    - name: test
+      image: wrong-image-for-alert-test

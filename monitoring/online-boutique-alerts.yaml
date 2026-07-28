@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+
+metadata:
+  name: online-boutique-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+
+spec:
+  groups:
+    - name: online-boutique.rules
+      rules:
+        - alert: OnlineBoutiquePodNotRunning
+          expr: sum(kube_pod_status_phase{namespace="online-boutique",phase!="Running"}) > 0
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Online Boutique pod is not running"
+            description: "One or more pods in online-boutique namespace are not running."
+
+        - alert: OnlineBoutiquePodRestarted
+          expr: sum(increase(kube_pod_container_status_restarts_total{namespace="online-boutique"}[5m])) > 0
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Online Boutique pod restarted"
+            description: "One or more pods in online-boutique restarted in the last 5 minutes."
