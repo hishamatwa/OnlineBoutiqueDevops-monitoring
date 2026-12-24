@@ -1,8 +1,10 @@
-# Online Boutique CI/CD and GitOps Project
+# Online Boutique Monitoring and Alerting
 
-This repository contains the CI/CD, GitOps, and monitoring configuration for the Online Boutique microservices application.
+This repository contains the monitoring and alerting setup for the Online Boutique microservices application running on Kubernetes: Prometheus, Grafana, Alertmanager and a custom `PrometheusRule` that was tested end to end.
 
-The project uses Jenkins for building and pushing Docker images, Helm for Kubernetes manifests, Argo CD for GitOps deployment, and Prometheus with Grafana for monitoring.
+It is the last part of the Online Boutique DevOps series. The application is built by Jenkins, packaged with Helm and deployed by Argo CD (see the repositories below); this repository adds observability on top.
+
+> Jump to: [Monitoring with Prometheus and Grafana](#monitoring-with-prometheus-and-grafana) · [Prometheus Alerts](#prometheus-alerts) · [Monitoring Files](#monitoring-files)
 
 ---
 
@@ -30,7 +32,7 @@ This repository contains the Helm chart used to deploy the application to Kubern
 https://github.com/hishamatwa/OnlineBoutiqueDevops-CI-CD
 ```
 
-This repository contains Jenkins pipeline files, Argo CD application configuration, and monitoring files.
+This repository contains the Jenkins pipeline files and the Argo CD application configuration.
 
 ---
 
@@ -326,21 +328,13 @@ The default Kubernetes dashboards were used to view:
 - CPU usage
 - Memory usage
 
-A custom Grafana dashboard was also created for Online Boutique.
-
-The custom dashboard monitors:
+A custom Grafana dashboard was also built for Online Boutique, with panels for:
 
 - Running pods
 - Pod restarts in the last hour
 - Pod phases
 - CPU usage by pod
 - Memory usage by pod
-
-The dashboard file is stored in:
-
-```text
-monitoring/online-boutique-dashboard.json
-```
 
 ---
 
@@ -374,9 +368,8 @@ After the test, the test pod was deleted to return the cluster to a clean state.
 
 ```text
 monitoring/
-  alert-test-pod.yaml
-  online-boutique-alerts.yaml
-  online-boutique-dashboard.json
+  alert-test-pod.yaml          # pod with a wrong image, used to trigger the alert
+  online-boutique-alerts.yaml  # PrometheusRule with the custom alert
 ```
 
 ---
